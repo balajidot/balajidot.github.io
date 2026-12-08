@@ -23,7 +23,7 @@ export const PROFILE = {
 };
 
 export const HERO_METRICS = [
-  { target: 300, decimals: 0, suffix: '+', label: 'Play Store Downloads' },
+  { target: 500, decimals: 0, suffix: '+', label: 'Play Store Downloads' },
   { target: 454, decimals: 0, suffix: '', label: 'Registered Users' },
   { target: 5.0, decimals: 1, suffix: '★', label: 'Rating (56 Orders)' },
   { target: 6, decimals: 0, suffix: ' Apps', label: 'Shipped Systems' },
@@ -144,7 +144,7 @@ export const SKILL_PROOFS = {
   GoRouter: 'Implemented auth-guarded deep linking and shell navigation across mobile screens.',
   'Google ML Kit OCR': 'Built an automated UPI receipt scanner extracting amount, merchant & ref IDs in My Purse.',
   'Local Auth': 'Added biometric/PIN security gates in both MeenMart Admin and My Purse.',
-  'Play Console (.aab)': 'Published signed, R8-obfuscated Android App Bundles serving 300+ users.',
+  'Play Console (.aab)': 'Published signed, R8-obfuscated Android App Bundles with 500+ Play Store downloads.',
   'Next.js 16': 'Built SEO-indexed dynamic fish/category SSR storefront pages at meenmart.in.',
   'React 19': 'Developed interactive storefront components and the MeenMart Partners Settlement Hub.',
   'Tailwind CSS': 'Crafted responsive mobile-first interfaces across Next.js and Vite web apps.',
@@ -198,7 +198,7 @@ export const EXPERIENCE = [
     points: [
       'Architected, built, and shipped a 5-product seafood commerce platform (3 Flutter apps, Next.js storefront, React/Firebase Partner Hub) to Google Play Store.',
       'Implemented server-verified Cashfree & Razorpay HMAC-SHA256 webhooks via Deno Supabase Edge Functions under PostgreSQL Row-Level Security.',
-      'Scaled to 454 registered users, 300+ Play Store downloads, 56 fulfilled orders, and a 5.0★ rating.',
+      'Scaled to 454 registered users, 500+ Play Store downloads, 56 fulfilled orders, and a 5.0★ rating.',
     ],
   },
   {

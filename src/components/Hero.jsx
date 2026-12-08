@@ -75,7 +75,7 @@ export default function Hero() {
                 className="float-pill-delayed inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-zinc-800"
               >
                 <Smartphone className="h-3 w-3 text-emerald-400" />
-                300+ Play Store Downloads
+                500+ Play Store Downloads
               </a>
             </div>
           </div>

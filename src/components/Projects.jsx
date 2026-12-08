@@ -85,7 +85,7 @@ export default function Projects() {
                   5-Product Ecosystem
                 </span>
                 <span className="font-mono-label text-xs font-semibold text-emerald-700">
-                  454 Users • 300+ Downloads
+                  454 Users • 500+ Downloads
                 </span>
               </div>
 
