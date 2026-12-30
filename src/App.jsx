@@ -11,6 +11,10 @@ import {
   X,
   Copy,
   Check,
+  Smartphone,
+  Globe,
+  Workflow,
+  MessagesSquare,
 } from 'lucide-react';
 import { PROFILE } from './data/portfolioData';
 import Projects from './components/Projects';
@@ -18,6 +22,7 @@ import Portrait from './components/Portrait';
 
 const links = [
   ['top', 'Home'],
+  ['services', 'Services'],
   ['projects', 'Projects'],
   ['about', 'About'],
   ['contact', 'Contact'],
@@ -97,9 +102,10 @@ function Hero() {
         <h1>
           Balaji R<span>.</span>
         </h1>
-        <p className="role">Mobile &amp; Web Developer</p>
+        <p className="role">Developer &amp; Consultant</p>
         <p className="summary">
-          Based in Chennai, I build apps and websites with Flutter, Next.js and Supabase.
+          I build apps and websites, automate repetitive tasks and help teams find what’s slowing them
+          down.
         </p>
         <div className="actions">
           <a className="button primary" href="#projects">
@@ -111,6 +117,54 @@ function Hero() {
         </div>
       </div>
       <Portrait />
+    </section>
+  );
+}
+
+const services = [
+  {
+    title: 'Mobile app development',
+    icon: Smartphone,
+    description:
+      'I build apps that let customers place orders, pay and track deliveries from their phones.',
+  },
+  {
+    title: 'Web development',
+    icon: Globe,
+    description:
+      'I build business websites, online stores and dashboards for managing orders and inventory.',
+  },
+  {
+    title: 'Workflow automation',
+    icon: Workflow,
+    description:
+      'I automate tasks like generating invoices, sending order updates and recording expenses from receipts.',
+  },
+  {
+    title: 'Business process consulting',
+    icon: MessagesSquare,
+    description:
+      'I work with your team to trace delays, spot duplicate work and recommend what to change first.',
+  },
+];
+
+function Services() {
+  return (
+    <section className="section" id="services">
+      <h2>
+        What I do<span>.</span>
+      </h2>
+      <dl className="services" id="skills">
+        {services.map(({ title, icon: Icon, description }) => (
+          <div key={title}>
+            <dt>
+              <Icon aria-hidden="true" size={23} />
+              {title}
+            </dt>
+            <dd>{description}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
@@ -128,20 +182,6 @@ function About() {
           delivery partners.
         </p>
       </div>
-      <dl id="skills">
-        <div>
-          <dt>Mobile</dt>
-          <dd>Flutter, Dart, Riverpod</dd>
-        </div>
-        <div>
-          <dt>Web</dt>
-          <dd>Next.js, React, Tailwind CSS</dd>
-        </div>
-        <div>
-          <dt>Backend</dt>
-          <dd>Supabase, PostgreSQL, Firebase</dd>
-        </div>
-      </dl>
     </section>
   );
 }
@@ -162,7 +202,7 @@ function Contact() {
       <h2>
         Get in touch<span>.</span>
       </h2>
-      <p>I’m open to mobile and web development roles.</p>
+      <p>Tell me what you’d like to build or which part of your work takes too much time.</p>
       <div className="email">
         <a href={'mailto:' + PROFILE.email}>
           <Mail size={22} />
@@ -192,6 +232,7 @@ export default function App() {
       <main>
         <div className="wrap">
           <Hero />
+          <Services />
           <Projects />
           <About />
           <Contact />

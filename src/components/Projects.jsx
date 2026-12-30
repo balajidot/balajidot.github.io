@@ -20,7 +20,7 @@ const projects = [
     id: 'meenmart',
     icon: Fish,
     category: 'Seafood delivery',
-    stack: 'Flutter · Next.js · Supabase',
+    services: 'Mobile apps · Web development',
     summary: 'I built the mobile apps and web store for a seafood delivery service in Tamil Nadu.',
     highlights: [
       'Customers can shop in Tamil or English, search by voice and track a delivery in real time.',
@@ -37,13 +37,13 @@ const projects = [
     id: 'purse',
     icon: Wallet,
     category: 'Personal finance',
-    stack: 'Flutter · ML Kit · Firebase',
+    services: 'Mobile app · Workflow automation',
     summary:
       'I built an offline-first expense tracker that turns payment screenshots and bank statements into a searchable transaction history.',
     highlights: [
       'On-device text recognition reads the amount, merchant and reference number from UPI screenshots.',
-      'The app flags duplicates when importing PDF statements and stores transactions locally with Isar.',
-      'Users can lock their records with biometrics and sync across devices with Firestore.',
+      'The app flags duplicate expenses when importing PDF statements and saves transactions on the phone.',
+      'Users can lock their records with biometrics and sync across devices.',
     ],
     links: [],
   },
@@ -141,7 +141,7 @@ function Project({ data }) {
             <Icon size={29} />
           </span>
           <h3 id={data.id}>{data.name}</h3>
-          <small>{data.stack}</small>
+          <small>{data.services}</small>
           <p>{data.summary}</p>
           <ul>
             {data.highlights.map((text) => (
