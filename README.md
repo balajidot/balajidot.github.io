@@ -9,5 +9,5 @@ Use Node.js 22 or newer. Run `npm ci` and then `npm run dev`. Use `npm run build
 ## Content and visuals
 
 - Contact links are in `src/data/portfolioData.js`. Project descriptions and illustrative phone mockups are in `src/components/Projects.jsx`.
-- The code sculpture uses a WebGL 2 fragment shader in `src/components/stack.frag`. Its still render, `public/stack.webp`, is used while idle, when reduced motion is requested and when WebGL is unavailable.
+- The portrait uses layered CSS 3D transforms in response to pointer and touch input. It stays still for visitors who prefer reduced motion.
 - Inter and Manrope are self-hosted via Fontsource. See `public/fonts-licenses.txt` for the font licenses.

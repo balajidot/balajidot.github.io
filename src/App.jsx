@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { PROFILE } from './data/portfolioData';
 import Projects from './components/Projects';
-import Stack from './components/Stack';
+import Portrait from './components/Portrait';
 
 const links = [
   ['top', 'Home'],
@@ -55,7 +55,7 @@ function Header() {
     <header>
       <div className="wrap bar">
         <a className="brand" href="#top" aria-label="Balaji R home" onClick={() => setOpen(false)}>
-          <img src="/favicon.svg" width="54" height="38" alt="" />
+          <img src="/favicon.svg?v=2" width="54" height="38" alt="" />
         </a>
         <nav id="navigation" className={open ? 'open' : ''}>
           {links.map(([id, label]) => (
@@ -110,7 +110,7 @@ function Hero() {
           </a>
         </div>
       </div>
-      <Stack />
+      <Portrait />
     </section>
   );
 }
@@ -118,7 +118,6 @@ function Hero() {
 function About() {
   return (
     <section id="about" className="section about">
-      <img src={PROFILE.photoUrl} loading="lazy" alt="Balaji R" width="220" height="220" />
       <div>
         <h2>
           About me<span>.</span>
@@ -128,21 +127,21 @@ function About() {
           at Shriram Finance, I founded MeenMart and built the apps that connect customers, stores and
           delivery partners.
         </p>
-        <dl id="skills">
-          <div>
-            <dt>Mobile</dt>
-            <dd>Flutter, Dart, Riverpod</dd>
-          </div>
-          <div>
-            <dt>Web</dt>
-            <dd>Next.js, React, Tailwind CSS</dd>
-          </div>
-          <div>
-            <dt>Backend</dt>
-            <dd>Supabase, PostgreSQL, Firebase</dd>
-          </div>
-        </dl>
       </div>
+      <dl id="skills">
+        <div>
+          <dt>Mobile</dt>
+          <dd>Flutter, Dart, Riverpod</dd>
+        </div>
+        <div>
+          <dt>Web</dt>
+          <dd>Next.js, React, Tailwind CSS</dd>
+        </div>
+        <div>
+          <dt>Backend</dt>
+          <dd>Supabase, PostgreSQL, Firebase</dd>
+        </div>
+      </dl>
     </section>
   );
 }

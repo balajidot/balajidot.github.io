@@ -13,12 +13,12 @@
 
 :root {
   font-family: Inter, sans-serif;
-  color-scheme: dark;
-  --bg: #080b12;
-  --text: #f7f9ff;
-  --muted: #a6afc3;
-  --line: #ffffff1c;
-  --accent: #668dff;
+  color-scheme: light;
+  --bg: #fff;
+  --text: #101b31;
+  --muted: #526076;
+  --line: #e3e9f1;
+  --accent: #2058df;
   color: var(--text);
   background: var(--bg);
   scroll-behavior: smooth;
@@ -72,9 +72,9 @@ header {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #080b12ed;
+  background: #fffffff2;
   backdrop-filter: blur(16px);
-  border-bottom: 1px solid #ffffff0f;
+  border-bottom: 1px solid #ecf0f6;
 }
 .bar,
 nav,
@@ -112,7 +112,7 @@ nav a,
 footer a {
   font-size: 14px;
   font-weight: 500;
-  color: #b5bed0;
+  color: #49556b;
   padding: 14px 0;
   transition: color 0.2s;
 }
@@ -123,7 +123,7 @@ nav a[aria-current],
 nav a:hover,
 .social a:hover,
 footer a:hover {
-  color: white;
+  color: var(--accent);
 }
 nav a[aria-current]::after {
   content: '';
@@ -139,8 +139,8 @@ nav a[aria-current]::after {
   display: none;
 }
 .button {
-  border: 1px solid #ffffff32;
-  background: #ffffff03;
+  border: 1px solid #d2dbe9;
+  background: #fff;
   border-radius: 11px;
   gap: 12px;
   padding: 0 23px;
@@ -165,19 +165,18 @@ nav a[aria-current]::after {
   flex-wrap: wrap;
 }
 .primary {
-  background: linear-gradient(110deg, #326dff, #4c68f8);
-  box-shadow:
-    inset 0 1px #ffffff33,
-    0 6px 26px #1b53ff24;
-  border-color: #7092ff99;
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 6px 15px #1f55db21;
 }
 .button:hover {
-  background-color: #ffffff12;
-  border-color: #ffffff66;
+  background-color: #f5f8ff;
+  border-color: #b8cdf4;
   transform: translateY(-2px);
 }
 .primary:hover {
-  background: #507dff;
+  background: #1447cb;
 }
 
 .hero {
@@ -185,7 +184,7 @@ nav a[aria-current]::after {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  min-height: clamp(555px, 46vw, 654px);
+  min-height: clamp(535px, 45vw, 645px);
   isolation: isolate;
 }
 .intro {
@@ -195,7 +194,7 @@ nav a[aria-current]::after {
 }
 .status {
   gap: 11px;
-  color: #ccd4e2;
+  color: #39485d;
   font-size: 14px;
   font-weight: 500;
   margin-bottom: 20px;
@@ -203,7 +202,7 @@ nav a[aria-current]::after {
 .status i {
   width: 8px;
   height: 8px;
-  background: #4fe4a5;
+  background: #11b47e;
   border-radius: 50%;
   box-shadow:
     0 0 0 5px #40e7a012,
@@ -227,15 +226,12 @@ h1 {
 }
 h1 span,
 h2 span {
-  color: #547cff;
+  color: var(--accent);
 }
 .role {
   font-size: clamp(28px, 2.85vw, 40px);
   font-weight: 670;
-  color: #80a4ff;
-  background: linear-gradient(94deg, #74b3ff, #8388ff 86%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--accent);
   letter-spacing: -0.036em;
   margin-top: 9px;
 }
@@ -254,70 +250,107 @@ h2 span {
   max-width: 425px;
   text-wrap: pretty;
 }
-.art {
+.portrait {
   position: relative;
-  width: 100%;
+  width: 94%;
   aspect-ratio: 1;
+  justify-self: end;
+  perspective: 1100px;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  container-type: inline-size;
+}
+.portrait-scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transition: transform 0.52s cubic-bezier(0.2, 0.78, 0.25, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-scene {
+    transform: rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  }
+}
+.rim,
+.frame,
+.frame img {
+  position: absolute;
+  border-radius: 50%;
+}
+.rim {
+  inset: 6%;
+  background: linear-gradient(135deg, white 22%, #f2f6fc 54%, #e0e7f4);
+  border: 1px solid #e9edf7;
+  box-shadow:
+    inset 0 0 0 0.5cqw #ffffffc9,
+    inset 0 -1.5cqw 2.2cqw #b9c7de55,
+    0 0.5cqw 0.35cqw #c6d0e266,
+    0 4cqw 8cqw -2cqw #20397332;
+}
+.frame {
+  inset: 10%;
+  transform: translateZ(3cqw);
+  background: conic-gradient(
+    from 20deg,
+    #eff5ff,
+    #90b5ff 12%,
+    #3464ff 25%,
+    #1e52ef 42%,
+    #b2d3ff 65%,
+    #e8efff 80%,
+    #eff5ff
+  );
+  box-shadow:
+    0 1.5cqw 3.2cqw #143d9433,
+    0 0 0 0.4cqw white;
+}
+.frame img {
+  inset: 1.4%;
+  width: 97.2%;
+  height: 97.2%;
+  display: block;
+  border: 0.55cqw solid white;
+  background: white;
+}
+.tile {
+  position: absolute;
+  aspect-ratio: 1;
+  width: 15.5%;
+  border-radius: 28%;
   display: grid;
   place-items: center;
-  user-select: none;
-  pointer-events: none;
-  z-index: -1;
 }
-.glow,
-.sparks,
-.stack,
-.stack img,
-.stack canvas {
-  position: absolute;
+.tile svg {
+  width: 58%;
+  height: 58%;
+  filter: drop-shadow(0 0.35cqw 0.35cqw #19326b22);
 }
-.glow {
-  inset: -8% -12%;
-  background:
-    radial-gradient(ellipse 42% 48% at 63% 55%, #3a31fc42, transparent),
-    radial-gradient(ellipse 48% 56% at center, #0649fc53 10%, #0d3caa27 63%, transparent 99%);
+.code {
+  bottom: 16%;
+  left: 7%;
+  transform: translateZ(13cqw) rotateZ(-13deg) rotateY(14deg) rotateX(8deg);
+  color: white;
+  background: linear-gradient(145deg, #76acff, #3068fd 50%, #1743df);
+  box-shadow:
+    inset 0.3cqw 0.45cqw 0.55cqw #ffffff82,
+    inset -0.2cqw -0.35cqw 0.4cqw #08199c38,
+    0.15cqw 0.45cqw #2052dc,
+    0.28cqw 1cqw #1438c4,
+    0.4cqw 2cqw 2.7cqw #163baf52;
 }
-.glow::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(#5584f417 1px, transparent 1px),
-    linear-gradient(90deg, #5584f417 1px, transparent 1px);
-  background-size: 54px 54px;
-  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
-}
-.glow::after {
-  content: '';
-  position: absolute;
-  inset: 82% 28% 9%;
-  background: radial-gradient(ellipse, #135cff65, transparent 67%);
-  filter: blur(14px);
-}
-.sparks {
-  width: 110%;
-  height: 110%;
-}
-.stack {
-  width: 90%;
-  aspect-ratio: 1;
-  pointer-events: auto;
-  touch-action: pan-y pinch-zoom;
-}
-.stack img,
-.stack canvas {
-  width: 100%;
-  height: 100%;
-  inset: 0;
-}
-.stack canvas {
-  opacity: 0;
-}
-.stack.moving canvas {
-  opacity: 1;
-}
-.stack.moving img {
-  visibility: hidden;
+.flutter {
+  top: 15%;
+  right: 8%;
+  width: 15%;
+  transform: translateZ(9cqw) rotateZ(14deg) rotateY(-17deg) rotateX(7deg);
+  background: linear-gradient(145deg, white 36%, #ebf5ff);
+  border: 1px solid #e2ebf6;
+  box-shadow:
+    inset 0 0 0.65cqw white,
+    -0.25cqw 0.45cqw #e5eefb,
+    -0.52cqw 0.95cqw #c9d7ed,
+    0 2cqw 3.4cqw #20488935;
 }
 
 .section {
@@ -338,16 +371,16 @@ h3 {
   margin-top: 35px;
 }
 .meenmart {
-  --brand: #39dccc;
-  --tint: #095d66;
-  --deep: #071b25;
-  --soft: #cbf9f4;
+  --brand: #006e70;
+  --tint: #d2ebe9;
+  --deep: #effaf9;
+  --soft: #465e64;
 }
 .purse {
-  --brand: #b5a0ff;
-  --tint: #593aa5;
-  --deep: #16112c;
-  --soft: #e2dafa;
+  --brand: #6140bc;
+  --tint: #e7e2fb;
+  --deep: #f6f4ff;
+  --soft: #584f6a;
 }
 .cover {
   text-align: left;
@@ -358,8 +391,8 @@ h3 {
   overflow: hidden;
   isolation: isolate;
   padding: clamp(24px, 2.7vw, 40px);
-  background: radial-gradient(ellipse 80% 145% at 94% 60%, var(--tint), transparent), var(--deep);
-  border: 1px solid #ffffff19;
+  background: var(--deep);
+  border: 1px solid var(--tint);
   border-radius: 22px;
   transition: border-color 0.25s;
 }
@@ -370,8 +403,8 @@ h3 {
   display: grid;
   place-items: center;
   color: var(--brand);
-  background: #ffffff0a;
-  border: 1px solid #ffffff20;
+  background: white;
+  border: 1px solid var(--tint);
   border-radius: 15px;
   width: 52px;
   height: 52px;
@@ -408,7 +441,7 @@ h3 {
   outline: 2px solid #bbc1cf;
   box-shadow:
     3px 0 0 2px #687486,
-    -15px 18px 35px #0006;
+    -15px 18px 35px #18294b2b;
   background: #f6f9fd;
   color: #12232d;
   font-size: 12px;
@@ -489,8 +522,8 @@ h3 {
   background: #d7f6f8;
 }
 .purse .phone {
-  background: #151425;
-  color: white;
+  background: #faf9ff;
+  color: #242039;
 }
 .purse .notch + .row {
   font-size: 16px;
@@ -513,13 +546,13 @@ h3 {
   padding-block: 5px;
 }
 .purse .row:last-child {
-  color: #cabde5;
+  color: #4a435a;
   font-size: 10px;
   margin-top: 10px;
 }
 dialog {
-  background: #101521;
-  color: white;
+  background: white;
+  color: var(--text);
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 0;
@@ -527,7 +560,7 @@ dialog {
   max-height: 85dvh;
 }
 dialog::backdrop {
-  background: #010510ce;
+  background: #15244644;
   backdrop-filter: blur(7px);
 }
 html:has(dialog[open]) {
@@ -559,7 +592,7 @@ h3 {
 .detail p,
 .detail li {
   font-size: 15px;
-  color: #cbd1de;
+  color: #405068;
 }
 .detail p {
   margin-top: 24px;
@@ -584,16 +617,13 @@ h3 {
 }
 
 .about {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
   align-items: center;
   justify-content: space-between;
   gap: 8%;
 }
-.about img {
-  border-radius: 24px;
-  width: 26%;
-  height: auto;
-}
+
 .about p,
 .contact p {
   margin: 20px 0;
@@ -619,7 +649,7 @@ dd {
   gap: 10px;
   font-weight: 600;
   font-size: clamp(19px, 2.5vw, 26px);
-  color: #8faaff;
+  color: var(--accent);
   letter-spacing: -0.04em;
 }
 .email button {
@@ -653,8 +683,8 @@ footer {
   .hero {
     min-height: 510px;
   }
-  .stack {
-    width: 96%;
+  .portrait {
+    width: 100%;
   }
   .summary {
     font-size: 16px;
@@ -710,11 +740,11 @@ footer {
     gap: 2px;
     top: calc(100% + 5px);
     padding: 8px 20px;
-    background: #101621;
+    background: #fff;
     width: 100%;
     border-radius: 16px;
     border: 1px solid var(--line);
-    box-shadow: 0 20px 80px #0009;
+    box-shadow: 0 20px 75px #14265423;
   }
   nav a[aria-current]::after {
     left: auto;
@@ -725,7 +755,7 @@ footer {
     display: flex;
     flex-direction: column;
     text-align: center;
-    padding: 46px 0 14px;
+    padding: 18px 0 46px;
   }
   .intro {
     padding: 0;
@@ -760,15 +790,11 @@ footer {
     padding: 0 16px;
     gap: 9px;
   }
-  .art {
-    width: min(100%, 375px);
-    margin-top: 9px;
-  }
-  .stack {
-    width: 95%;
-  }
-  .glow {
-    inset: -9% -15%;
+  .portrait {
+    order: -1;
+    width: min(73vw, 290px);
+    perspective: 700px;
+    margin-bottom: 21px;
   }
   .section {
     padding: 42px 0 48px;
@@ -788,11 +814,7 @@ footer {
   .about {
     display: block;
   }
-  .about img {
-    width: 88px;
-    border-radius: 18px;
-    margin-bottom: 20px;
-  }
+
   .about p,
   .contact p {
     font-size: 16px;
