@@ -179,13 +179,13 @@ nav a[aria-current]::after {
   touch-action: pan-y pinch-zoom;
 }
 .portrait img,
-h1 {
+.portrait h1 {
   position: absolute;
   pointer-events: none;
   transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
   transform-origin: center bottom;
 }
-h1 {
+.portrait h1 {
   width: 100%;
   top: 5%;
   font-family: Inter, sans-serif;
@@ -214,7 +214,7 @@ h1 {
     transform: rotateY(var(--yaw, 0deg)) rotateX(var(--pitch, 0deg))
       translateX(calc(tan(var(--yaw, 0deg)) * 100px));
   }
-  h1 {
+  .portrait h1 {
     transform: rotateY(var(--yaw, 0deg)) rotateX(var(--pitch, 0deg))
       translateX(calc(tan(var(--yaw, 0deg)) * -100px));
   }
@@ -336,7 +336,7 @@ h2 span {
   .portrait img {
     width: min(52cqw, 77cqh);
   }
-  h1 {
+  .portrait h1 {
     top: 8%;
   }
 }
@@ -351,7 +351,7 @@ h2 span {
     width: 100%;
     aspect-ratio: 1 / 1.1;
   }
-  h1 {
+  .portrait h1 {
     top: 0;
   }
   .portrait img {
@@ -550,20 +550,57 @@ h3 {
   mix-blend-mode: multiply;
 }
 .cover .meenmart-logo {
-  width: min(47%, 202px);
-  margin: 0 0 12px -1.5%;
+  width: min(43%, 155px);
+  margin: 0 0 10px -1%;
 }
 .meenmart .cover {
   height: 100%;
-  min-height: 220px;
+  min-height: 260px;
 }
 .meenmart .details-link {
   margin-top: auto;
   padding-top: 23px;
 }
-.meenmart h3 {
-  max-width: 169px;
-  margin: 0 0 16px;
+.ecosystem-label {
+  font:
+    760 clamp(19px, 1.7vw, 24px) / 1.2 Manrope,
+    Inter,
+    sans-serif;
+  letter-spacing: -0.038em;
+  color: #071853;
+}
+.cover .ecosystem-label,
+.meenmart .category {
+  max-width: 53%;
+}
+.meenmart .category {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.meenmart .details-link {
+  font-size: 14px;
+  gap: 4px;
+}
+@media (max-width: 1140px) {
+  .ecosystem-label {
+    font-size: 18px;
+    max-width: 160px;
+  }
+  .meenmart .category {
+    font-size: 13px;
+  }
+  .meenmart .details-link {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .meenmart .cover {
+    min-height: 235px;
+  }
+  .meenmart .details-link {
+    font-size: 12px;
+  }
 }
 .purse .phone {
   background: #faf9ff;
@@ -982,7 +1019,7 @@ footer {
     transition: none !important;
   }
   .cover:hover .phone,
-  .phone {
+  .cover .phone {
     transform: rotate(9deg);
   }
   .hero .primary:hover span,

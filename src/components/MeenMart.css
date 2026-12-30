@@ -1,0 +1,253 @@
+.case-page {
+  color: #122037;
+}
+.case-page .brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 580;
+}
+.case-link:last-child,
+.case-link:hover {
+  color: var(--accent);
+}
+.case-hero {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: center;
+  gap: 7%;
+  padding-block: clamp(40px, 5vw, 80px);
+}
+.case-page p,
+.operations dd {
+  margin: 0;
+  line-height: 1.68;
+  color: #49566c;
+  font-size: 16px;
+  text-wrap: pretty;
+}
+.case-hero .byline {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 650;
+}
+.case-hero h1 {
+  font:
+    800 clamp(52px, 6vw, 88px) / 1.03 Manrope,
+    Inter,
+    sans-serif;
+  letter-spacing: -0.05em;
+  margin: 16px 0 23px;
+}
+.case-hero h1 span {
+  display: block;
+  color: var(--accent);
+}
+.case-hero .actions {
+  margin-top: 28px;
+}
+.case-hero .button {
+  border-radius: 30px;
+  min-height: 48px;
+  gap: 10px;
+}
+.case-hero .button:first-child {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.case-hero .button:first-child:hover {
+  background: #1648be;
+}
+.case-art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1.13;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #f7faff, #e3edff);
+  border: 1px solid var(--tint);
+}
+.case-art .meenmart-logo {
+  position: absolute;
+  top: 6%;
+  left: 6%;
+  width: 39%;
+}
+.case-art .phone {
+  top: 14%;
+  right: 10%;
+  width: 51%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 1/2.06;
+  transform: rotate(10deg);
+  border-radius: 15% / 7.25%;
+  z-index: 1;
+}
+.case-products {
+  padding-top: 42px;
+  border-top: 1px solid var(--line);
+}
+.case-products h2 {
+  margin-bottom: 8px;
+}
+.product {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 5%;
+  padding: 32px 0;
+}
+.product + .product {
+  border-top: 1px solid var(--line);
+}
+.product h3 {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: clamp(20px, 1.8vw, 25px);
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+.product h3 svg,
+.operations svg,
+.case-flow svg {
+  color: var(--accent);
+  margin-top: 2px;
+}
+.product h3 small {
+  display: block;
+  margin-top: 6px;
+  font:
+    500 13px/1.4 Inter,
+    sans-serif;
+  letter-spacing: 0;
+  color: #525d71;
+}
+.operations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px 28px;
+  margin-top: 26px;
+}
+.operations dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 640;
+  letter-spacing: -0.024em;
+  font-size: 17px;
+}
+.operations dd {
+  font-size: 15px;
+  margin-top: 8px;
+}
+.case-flow {
+  display: flex;
+  gap: 20px;
+  background: var(--deep);
+  border-radius: 20px;
+  padding: clamp(24px, 4vw, 46px);
+  margin: 24px 0 64px;
+}
+.case-flow h2 {
+  font-size: clamp(23px, 2.2vw, 30px);
+}
+.case-flow p {
+  max-width: 82ch;
+  margin-top: 12px;
+}
+@media (max-width: 970px) {
+  .case-hero {
+    gap: 4%;
+  }
+  .case-hero .button {
+    padding: 0 15px;
+    font-size: 14px;
+  }
+  .operations {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .case-link {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .case-hero,
+  .product {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .case-hero h1 {
+    font-size: clamp(48px, 13vw, 65px);
+    margin: 13px 0 18px;
+  }
+  .case-hero .actions {
+    gap: 9px;
+    margin: 22px 0 8px;
+  }
+  .case-hero .button {
+    gap: 6px;
+    padding: 0 13px;
+  }
+  .case-art {
+    aspect-ratio: 1.33;
+    border-radius: 20px;
+  }
+  .case-art .phone {
+    transform-origin: center;
+  }
+  .product {
+    gap: 12px;
+    padding-block: 23px;
+  }
+  .product h3 {
+    gap: 10px;
+    align-items: center;
+  }
+  .product h3 small {
+    margin-top: 3px;
+  }
+  .case-page p {
+    font-size: 15px;
+  }
+  .case-products {
+    padding-top: 34px;
+  }
+  .operations {
+    border-left: 2px solid var(--tint);
+    padding-left: 15px;
+    margin-top: 20px;
+  }
+  .operations dd {
+    margin-top: 4px;
+  }
+  .case-flow {
+    display: block;
+    margin: 12px 0 40px;
+  }
+  .case-flow svg {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .case-link {
+    font-size: 12px;
+  }
+  .case-page .brand img {
+    width: 38px;
+  }
+  .case-hero .button {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+}

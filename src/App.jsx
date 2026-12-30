@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { PROFILE } from './data/portfolioData';
 import Projects from './components/Projects';
+import MeenMart from './components/MeenMart';
 import Portrait from './components/Portrait';
 
 const links = [
@@ -181,8 +182,8 @@ function About() {
         </h2>
         <p>
           I’m Balaji, a computer science graduate from Ponneri, near Chennai. After working with clients
-          at Shriram Finance, I founded MeenMart and built the apps that connect customers, stores and
-          delivery partners.
+          at Shriram Finance, I founded MeenMart. I built the customer app and website, along with tools
+          for store operations, delivery, marketing, accounts and partner coordination.
         </p>
       </div>
     </section>
@@ -260,7 +261,8 @@ function Contact() {
   );
 }
 
-export default function App() {
+export default function App({ ecosystem = false }) {
+  if (ecosystem) return <MeenMart />;
   return (
     <>
       <Header />

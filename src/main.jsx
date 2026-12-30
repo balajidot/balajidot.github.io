@@ -6,7 +6,7 @@ import './index.css';
 const root = document.getElementById('root');
 const app = (
   <StrictMode>
-    <App />
+    <App ecosystem={/^\/meenmart(?:\/index\.html|\/)?$/.test(location.pathname)} />
   </StrictMode>
 );
 if (root.hasChildNodes()) hydrateRoot(root, app);

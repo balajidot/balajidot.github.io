@@ -1,69 +1,22 @@
 import { ArrowUpRight, X, Wallet, ScanLine, ShoppingBag, Plus } from 'lucide-react';
 import { useRef } from 'react';
-import { PROFILE } from '../data/portfolioData';
+import { MeenMartCard } from './MeenMart';
 
-const projects = [
-  {
-    name: 'MeenMart',
-    id: 'meenmart',
-    icon: MeenMartLogo,
-    category: 'Seafood delivery',
-    services: 'Mobile apps · Web development',
-    summary: 'I built the mobile apps and web store for a seafood delivery service in Tamil Nadu.',
-    highlights: [
-      'Customers can shop in Tamil or English, search by voice and track a delivery in real time.',
-      'Store and delivery staff use dedicated tools to verify weights, pack orders and record payments.',
-      'The customer app has over 500 downloads on Google Play.',
-    ],
-    links: [
-      ['Google Play', PROFILE.playStore],
-      ['Website', PROFILE.website],
-    ],
-  },
-  {
-    name: 'My Purse',
-    id: 'purse',
-    icon: Wallet,
-    category: 'Personal finance',
-    services: 'Mobile app · Workflow automation',
-    summary:
-      'I built an offline-first expense tracker that turns payment screenshots and bank statements into a searchable transaction history.',
-    highlights: [
-      'On-device text recognition reads the amount, merchant and reference number from UPI screenshots.',
-      'The app flags duplicate expenses when importing PDF statements and saves transactions on the phone.',
-      'Users can lock their records with biometrics and sync across devices.',
-    ],
-    links: [],
-  },
-];
-
-function MeenMartLogo() {
-  return (
-    <img
-      className="meenmart-logo"
-      src="/meenmart-logo.webp"
-      alt="MeenMart — Fresh from Pulicat"
-      width="256"
-      height="256"
-      fetchPriority="low"
-    />
-  );
-}
-
-function Screen({ store }) {
-  if (store)
-    return (
-      <div className="phone" aria-hidden="true">
-        <img
-          className="app-screen"
-          src="/meenmart-app.webp"
-          alt=""
-          loading="lazy"
-          width="540"
-          height="960"
-        />
-      </div>
-    );
+const purse = {
+  name: 'My Purse',
+  id: 'purse',
+  icon: Wallet,
+  category: 'Personal finance',
+  services: 'Mobile app · Workflow automation',
+  summary:
+    'I built an offline-first expense tracker that turns payment screenshots and bank statements into a searchable transaction history.',
+  highlights: [
+    'On-device text recognition reads the amount, merchant and reference number from UPI screenshots.',
+    'The app flags duplicate expenses when importing PDF statements and saves transactions on the phone.',
+    'Users can lock their records with biometrics and sync across devices.',
+  ],
+};
+function Screen() {
   return (
     <div className="phone" aria-hidden="true">
       <div className="notch" />
@@ -91,7 +44,8 @@ function Screen({ store }) {
   );
 }
 
-function Project({ data }) {
+function MyPurse() {
+  const data = purse;
   const dialog = useRef(null);
   const Icon = data.icon;
   return (
@@ -101,21 +55,16 @@ function Project({ data }) {
         onClick={() => dialog.current.showModal()}
         aria-label={`View ${data.name} project details`}
       >
-        {data.id === 'meenmart' ? (
-          <Icon />
-        ) : (
-          <>
-            <span className="app-icon">
-              <Icon size={29} />
-            </span>
-            <span className="project-name">{data.name}</span>
-          </>
-        )}
+        <span className="app-icon">
+          <Icon size={29} />
+        </span>
+        <span className="project-name">{data.name}</span>
+
         <span className="category">{data.category}</span>
         <span className="details-link">
           View project <ArrowUpRight size={17} />
         </span>
-        <Screen store={data.id === 'meenmart'} />
+        <Screen />
       </button>
       <dialog
         ref={dialog}
@@ -128,18 +77,12 @@ function Project({ data }) {
           <button className="close" onClick={() => dialog.current.close()} aria-label="Close details">
             <X />
           </button>
-          {data.id === 'meenmart' ? (
-            <h3 id={data.id}>
-              <Icon />
-            </h3>
-          ) : (
-            <>
-              <span className="app-icon">
-                <Icon size={29} />
-              </span>
-              <h3 id={data.id}>{data.name}</h3>
-            </>
-          )}
+
+          <span className="app-icon">
+            <Icon size={29} />
+          </span>
+          <h3 id={data.id}>{data.name}</h3>
+
           <small>{data.services}</small>
           <p>{data.summary}</p>
           <ul>
@@ -147,15 +90,6 @@ function Project({ data }) {
               <li key={text}>{text}</li>
             ))}
           </ul>
-          {data.links.length > 0 && (
-            <div className="actions">
-              {data.links.map(([label, url]) => (
-                <a className="button" key={url} href={url} target="_blank" rel="noreferrer">
-                  {label} <ArrowUpRight size={17} />
-                </a>
-              ))}
-            </div>
-          )}
         </div>
       </dialog>
     </article>
@@ -169,9 +103,8 @@ export default function Projects() {
         Selected projects<span>.</span>
       </h2>
       <div className="projects">
-        {projects.map((data) => (
-          <Project key={data.id} data={data} />
-        ))}
+        <MeenMartCard />
+        <MyPurse />
       </div>
     </section>
   );
