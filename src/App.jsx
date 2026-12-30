@@ -152,7 +152,7 @@ function Services() {
   return (
     <section className="section" id="services">
       <h2>
-        What I do<span>.</span>
+          Digital Services<span>.</span>
       </h2>
       <dl className="services" id="skills">
         {services.map(({ title, icon: Icon, description }) => (
