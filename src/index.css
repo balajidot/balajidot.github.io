@@ -534,12 +534,10 @@ h3 {
   background: #fff;
 }
 .app-screen {
-  width: 143%;
+  display: block;
+  width: 100%;
   height: auto;
-  position: absolute;
-  left: -22%;
-  top: 0;
-  transform: translateY(-14.4%);
+  margin-top: 6%;
 }
 .meenmart-logo {
   display: block;

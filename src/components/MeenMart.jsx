@@ -89,11 +89,13 @@ export function StoreScreen({ eager = false }) {
     <div className="phone" aria-hidden="true">
       <img
         className="app-screen"
-        src="/meenmart-app.webp"
+        src="/meenmart-storefront.webp"
+        srcSet="/meenmart-storefront-small.webp 360w, /meenmart-storefront.webp 600w"
+        sizes={eager ? '(max-width: 760px) 46vw, min(22vw, 280px)' : 'min(40vw, 211px)'}
         alt=""
         loading={eager ? 'eager' : 'lazy'}
-        width="540"
-        height="960"
+        width="600"
+        height="1112"
       />
     </div>
   );
