@@ -5,5 +5,5 @@ export const PROFILE = {
   website: 'https://meenmart.in',
   playStore: 'https://play.google.com/store/apps/details?id=com.meenmart.app',
   resumeUrl: '/Balaji_R_Resume.pdf',
-  photoUrl: '/balaji-profile.webp',
+  photoUrl: '/balaji-cutout.webp',
 };

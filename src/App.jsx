@@ -94,29 +94,28 @@ function Header() {
 function Hero() {
   return (
     <section className="hero" id="top">
+      <Portrait />
       <div className="intro">
-        <div className="status">
-          <i />
-          Available for work
-        </div>
-        <h1>
-          Balaji R<span>.</span>
-        </h1>
-        <p className="role">Developer &amp; Consultant</p>
-        <p className="summary">
-          I build apps and websites, automate repetitive tasks and help teams find what’s slowing them
-          down.
-        </p>
         <div className="actions">
           <a className="button primary" href="#projects">
             View projects <ArrowDown size={18} />
           </a>
-          <a className="button" href="#contact">
-            Get in touch <ArrowUpRight size={18} />
+          <a className="text-link" href="#contact">
+            Get in touch <ArrowUpRight size={17} />
           </a>
         </div>
+        <div>
+          <p className="role">
+            Developer &amp;
+            <br />
+            Consultant
+          </p>
+          <div className="status">
+            <i />
+            Available for work
+          </div>
+        </div>
       </div>
-      <Portrait />
     </section>
   );
 }
@@ -152,7 +151,7 @@ function Services() {
   return (
     <section className="section" id="services">
       <h2>
-          Digital Services<span>.</span>
+        Digital Services<span>.</span>
       </h2>
       <dl className="services" id="skills">
         {services.map(({ title, icon: Icon, description }) => (
