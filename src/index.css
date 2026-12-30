@@ -81,10 +81,6 @@ nav,
 .button,
 .actions,
 .status,
-.social,
-.email,
-.email a,
-.social a,
 footer,
 footer a,
 .details-link {
@@ -108,7 +104,6 @@ nav {
   transform: translateX(-50%);
 }
 nav a,
-.social a,
 footer a {
   font-size: 14px;
   font-weight: 500;
@@ -121,7 +116,6 @@ nav a {
 }
 nav a[aria-current],
 nav a:hover,
-.social a:hover,
 footer a:hover {
   color: #0b0b0b;
 }
@@ -174,7 +168,7 @@ nav a[aria-current]::after {
   position: relative;
   isolation: isolate;
   height: clamp(520px, 51vw, 740px);
-  overflow: hidden;
+  overflow: visible;
 }
 .portrait {
   position: absolute;
@@ -239,20 +233,45 @@ h1 {
 }
 .intro .actions {
   flex-direction: column;
-  align-items: start;
+  align-items: center;
+  margin-left: 4px;
   gap: 6px;
 }
+
 .hero .primary {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-  border-radius: 3px;
-  box-shadow: none;
-  gap: 34px;
+  color: white;
+  font-weight: 650;
+  background: linear-gradient(105deg, #1549d3, #275ff2);
+  box-shadow:
+    inset 0 1px 0 #ffffff45,
+    0 5px 14px #174bdf29;
+  border: 1px solid #164bdb;
+  padding: 7px 8px 7px 23px;
+  border-radius: 50px;
+  gap: 22px;
+  font-size: 16px;
+  min-height: 56px;
+}
+.primary span {
+  border-radius: 50%;
+  color: #1d51e2;
+  background: white;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  transition: transform 0.24s;
 }
 .hero .primary:hover {
-  background: #1646ba;
+  background: #143ec5;
 }
+.hero .primary:hover span {
+  transform: rotate(45deg);
+}
+.hero .primary:active {
+  transform: scale(0.98);
+}
+
 .text-link {
   display: inline-flex;
   gap: 10px;
@@ -260,8 +279,7 @@ h1 {
   min-height: 44px;
   font-size: 15px;
   font-weight: 550;
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  color: #363e50;
 }
 .text-link:hover {
   color: var(--accent);
@@ -310,8 +328,10 @@ h2 span {
     min-height: 440px;
   }
   .hero .primary {
-    gap: 15px;
-    padding-inline: 15px;
+    gap: 10px;
+    padding: 6px 6px 6px 15px;
+    font-size: 15px;
+    min-height: 50px;
   }
   .portrait img {
     width: min(52cqw, 77cqh);
@@ -353,10 +373,17 @@ h2 span {
     gap: 6px;
   }
   .hero .actions .primary {
-    gap: 14px;
-    padding-inline: 14px;
-    min-height: 46px;
+    gap: 13px;
+    padding: 6px 6px 6px 17px;
+    min-height: 50px;
     font-size: 14px;
+  }
+  .primary span {
+    width: 33px;
+    height: 33px;
+  }
+  .intro .actions {
+    margin-left: 0;
   }
   .text-link {
     font-size: 14px;
@@ -364,8 +391,8 @@ h2 span {
 }
 @media (max-width: 360px) {
   .hero .actions .primary {
-    gap: 7px;
-    padding-inline: 11px;
+    gap: 8px;
+    padding-left: 13px;
     font-size: 13px;
   }
   .role {
@@ -394,10 +421,10 @@ h3 {
   margin-top: 35px;
 }
 .meenmart {
-  --brand: #006e70;
-  --tint: #d2ebe9;
-  --deep: #effaf9;
-  --soft: #465e64;
+  --brand: #071853;
+  --tint: #dbe5f7;
+  --deep: #eff5ff;
+  --soft: #405274;
 }
 .purse {
   --brand: #6140bc;
@@ -482,8 +509,7 @@ h3 {
   top: 7px;
   left: 33%;
 }
-.row,
-.search {
+.row {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -494,15 +520,6 @@ h3 {
 .row svg:last-child {
   margin-left: auto;
 }
-.search {
-  color: #536268;
-  font-size: 9px;
-  padding: 8px;
-  border-radius: 7px;
-  background: #e9eff3;
-  margin: 14px 0;
-}
-.banner,
 .balance {
   position: relative;
   padding: 14px 10px;
@@ -511,38 +528,42 @@ h3 {
   color: white;
   margin: 12px 0;
 }
-.banner {
-  background: linear-gradient(120deg, #06485c, #029c99);
-  font-size: 13px;
-  line-height: 1.2;
-  height: 88px;
+.meenmart .phone {
+  overflow: hidden;
+  padding: 0;
+  background: #fff;
 }
-.banner svg {
+.app-screen {
+  width: 143%;
+  height: auto;
   position: absolute;
-  right: 1%;
-  bottom: 5%;
-  width: 31%;
-  transform: rotate(-16deg);
-  opacity: 0.9;
+  left: -22%;
+  top: 0;
+  transform: translateY(-14.4%);
 }
-.banner svg:last-child {
-  bottom: -37%;
-  left: 1%;
-  transform: none;
-  opacity: 0.25;
+.meenmart-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 1.7;
+  mix-blend-mode: multiply;
 }
-.products {
-  display: flex;
-  gap: 6px;
-  margin-top: 10px;
+.cover .meenmart-logo {
+  width: min(47%, 202px);
+  margin: 0 0 12px -1.5%;
 }
-.products svg {
-  width: 48%;
-  height: 50px;
-  padding: 8px;
-  border-radius: 8px;
-  color: #077689;
-  background: #d7f6f8;
+.meenmart .cover {
+  height: 100%;
+  min-height: 220px;
+}
+.meenmart .details-link {
+  margin-top: auto;
+  padding-top: 23px;
+}
+.meenmart h3 {
+  max-width: 169px;
+  margin: 0 0 16px;
 }
 .purse .phone {
   background: #faf9ff;
@@ -593,8 +614,7 @@ html:has(dialog[open]) {
   padding: clamp(23px, 4vw, 40px);
 }
 .close,
-.menu,
-.email button {
+.menu {
   width: 44px;
   height: 44px;
   place-items: center;
@@ -672,26 +692,131 @@ h3 {
   text-wrap: pretty;
   color: var(--muted);
 }
-.email a {
-  gap: 10px;
-  font-weight: 600;
-  font-size: clamp(19px, 2.5vw, 26px);
-  color: var(--accent);
-  letter-spacing: -0.04em;
-}
-.email button {
+.contact {
   display: grid;
-  margin-left: 6px;
-  color: var(--muted);
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8%;
+  min-height: min(720px, calc(100svh - 172px));
+  align-content: center;
+  align-items: start;
+  padding-bottom: 48px;
 }
-.email small {
-  color: var(--muted);
+.contact p {
+  max-width: 415px;
 }
-.social {
-  gap: 26px;
-  margin-top: 12px;
+.github,
+.email-tools a,
+.email-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 560;
 }
-.social a,
+.github:hover,
+.email-tools a:hover,
+.email-tools button:hover {
+  color: var(--accent);
+}
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--line);
+  padding: 15px 19px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  background: #fff;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  color: #122037;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.channel:hover,
+.channel:focus-visible {
+  border-color: #a8bce5;
+  box-shadow: 0 6px 21px #1739780e;
+}
+.channel-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 14px;
+  color: #174ed3;
+  background: #edf3ff;
+}
+.gmail .channel-icon {
+  color: #c9342b;
+  background: #fff0ed;
+}
+.whatsapp .channel-icon {
+  color: #067648;
+  background: #e3f9ef;
+}
+.channel small {
+  display: block;
+  font-weight: 450;
+  font-size: 14px;
+  letter-spacing: 0;
+  margin-top: 4px;
+  color: #4b5566;
+}
+.channel > svg {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .channel:hover > svg {
+    transform: translate(2px, -2px);
+  }
+}
+.email-tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  color: #51596b;
+}
+.email-tools button {
+  color: var(--accent);
+}
+.email-tools a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .contact {
+    grid-template-columns: 1fr;
+    min-height: min(820px, calc(100svh - 142px));
+    gap: 23px;
+  }
+  .contact-intro p {
+    margin-bottom: 0;
+  }
+  .channel {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+  .email-tools a,
+  .email-tools button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 355px) {
+  .channel {
+    padding-inline: 10px;
+    gap: 10px;
+  }
+  .channel small {
+    font-size: 13px;
+  }
+}
+
 footer a {
   gap: 8px;
 }
@@ -731,7 +856,8 @@ footer {
     max-width: 540px;
   }
   .brand img {
-    width: 44px;
+    width: 46px;
+    height: auto;
   }
   .menu {
     display: grid;
@@ -741,7 +867,7 @@ footer {
   .resume {
     margin-left: auto;
     font-size: 13px;
-    min-height: 38px;
+    min-height: 44px;
     border-radius: 9px;
     gap: 8px;
     padding: 0 13px;
@@ -847,9 +973,6 @@ footer {
   .project-name {
     font-size: 24px;
   }
-  .email small {
-    font-size: 11px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -858,8 +981,13 @@ footer {
   * {
     transition: none !important;
   }
-  .cover:hover .phone {
-    transform: rotate(11deg);
+  .cover:hover .phone,
+  .phone {
+    transform: rotate(9deg);
+  }
+  .hero .primary:hover span,
+  .hero .primary:active {
+    transform: none;
   }
   .button:hover {
     transform: none;

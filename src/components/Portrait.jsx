@@ -27,6 +27,8 @@ export default function Portrait() {
       <h1>BALAJI R</h1>
       <img
         src={PROFILE.photoUrl}
+        srcSet={`/balaji-768.webp 768w, ${PROFILE.photoUrl} 1440w`}
+        sizes="(max-width: 760px) min(90vw, 540px), min(45vw, 585px)"
         width="1440"
         height="1440"
         fetchPriority="high"

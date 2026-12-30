@@ -6,6 +6,7 @@ import {
   Download,
   Github,
   Mail,
+  Phone,
   Menu,
   MessageCircle,
   X,
@@ -60,7 +61,7 @@ function Header() {
     <header>
       <div className="wrap bar">
         <a className="brand" href="#top" aria-label="Balaji R home" onClick={() => setOpen(false)}>
-          <img src="/favicon.svg?v=2" width="54" height="38" alt="" />
+          <img src="/br.svg" width="55" height="34" alt="" />
         </a>
         <nav id="navigation" className={open ? 'open' : ''}>
           {links.map(([id, label]) => (
@@ -97,11 +98,14 @@ function Hero() {
       <Portrait />
       <div className="intro">
         <div className="actions">
-          <a className="button primary" href="#projects">
-            View projects <ArrowDown size={18} />
+          <a className="button primary" href="#contact">
+            Get in touch{' '}
+            <span>
+              <ArrowUpRight size={21} aria-hidden="true" />
+            </span>
           </a>
-          <a className="text-link" href="#contact">
-            Get in touch <ArrowUpRight size={17} />
+          <a className="text-link" href="#projects">
+            View projects <ArrowDown size={17} aria-hidden="true" />
           </a>
         </div>
         <div>
@@ -185,6 +189,10 @@ function About() {
   );
 }
 
+const phone = PROFILE.phone.replaceAll(' ', '');
+const gmail = new URL('https://mail.google.com/mail/');
+gmail.search = new URLSearchParams({ view: 'cm', fs: '1', to: PROFILE.email });
+
 function Contact() {
   const [copied, setCopied] = useState(false);
   async function copy() {
@@ -197,28 +205,56 @@ function Contact() {
     }
   }
   return (
-    <section id="contact" className="section contact">
-      <h2>
-        Get in touch<span>.</span>
-      </h2>
-      <p>Tell me what you’d like to build or which part of your work takes too much time.</p>
-      <div className="email">
-        <a href={'mailto:' + PROFILE.email}>
-          <Mail size={22} />
-          {PROFILE.email}
+    <section id="contact" className="section contact" aria-labelledby="contact-title">
+      <div className="contact-intro">
+        <h2 id="contact-title">
+          Get in touch<span>.</span>
+        </h2>
+        <p>Have a project in mind? Tell me what you’d like to build or what’s slowing your team down.</p>
+        <a className="github" href={PROFILE.github} target="_blank" rel="noreferrer">
+          <Github size={18} aria-hidden="true" /> GitHub <ArrowUpRight size={16} aria-hidden="true" />
         </a>
-        <button onClick={copy} aria-label="Copy email address">
-          {copied ? <Check size={19} /> : <Copy size={19} />}
-        </button>
-        <small role="status">{copied ? 'Copied' : ''}</small>
       </div>
-      <div className="social">
-        <a href={PROFILE.github} target="_blank" rel="noreferrer">
-          <Github size={18} /> GitHub
+      <div className="channels">
+        <a className="channel call" href={'tel:' + phone}>
+          <span className="channel-icon">
+            <Phone size={21} aria-hidden="true" />
+          </span>
+          <span>
+            Call me<small>{PROFILE.phone}</small>
+          </span>
+          <ArrowUpRight size={20} aria-hidden="true" />
         </a>
-        <a href={PROFILE.whatsappUrl} target="_blank" rel="noreferrer">
-          <MessageCircle size={18} /> WhatsApp
+        <a className="channel gmail" href={gmail.href} target="_blank" rel="noreferrer">
+          <span className="channel-icon">
+            <Mail size={22} aria-hidden="true" />
+          </span>
+          <span>
+            Open Gmail<small>{PROFILE.email}</small>
+          </span>
+          <ArrowUpRight size={20} aria-hidden="true" />
         </a>
+        <a
+          className="channel whatsapp"
+          href={'https://wa.me/' + phone.slice(1)}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span className="channel-icon">
+            <MessageCircle size={22} aria-hidden="true" />
+          </span>
+          <span>
+            WhatsApp<small>Start a chat</small>
+          </span>
+          <ArrowUpRight size={20} aria-hidden="true" />
+        </a>
+        <div className="email-tools">
+          <a href={'mailto:' + PROFILE.email}>Use another email app</a>
+          <button onClick={copy} aria-label="Copy email address">
+            {copied ? <Check size={16} /> : <Copy size={16} />}
+            <span role="status">{copied ? 'Copied' : 'Copy email'}</span>
+          </button>
+        </div>
       </div>
     </section>
   );
@@ -238,7 +274,7 @@ export default function App() {
         </div>
       </main>
       <footer className="wrap">
-        <span>© {new Date().getFullYear()} Balaji R</span>
+        <span suppressHydrationWarning>© {new Date().getFullYear()} Balaji R</span>
         <a href="#top">
           Back to top <ArrowUp size={16} />
         </a>

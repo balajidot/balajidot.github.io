@@ -1,16 +1,4 @@
-import {
-  ArrowUpRight,
-  X,
-  Fish,
-  Wallet,
-  Search,
-  MapPin,
-  ScanLine,
-  Waves,
-  ShoppingBag,
-  ChevronDown,
-  Plus,
-} from 'lucide-react';
+import { ArrowUpRight, X, Wallet, ScanLine, ShoppingBag, Plus } from 'lucide-react';
 import { useRef } from 'react';
 import { PROFILE } from '../data/portfolioData';
 
@@ -18,7 +6,7 @@ const projects = [
   {
     name: 'MeenMart',
     id: 'meenmart',
-    icon: Fish,
+    icon: MeenMartLogo,
     category: 'Seafood delivery',
     services: 'Mobile apps · Web development',
     summary: 'I built the mobile apps and web store for a seafood delivery service in Tamil Nadu.',
@@ -49,59 +37,56 @@ const projects = [
   },
 ];
 
-// Small illustrative screens for the project covers.
+function MeenMartLogo() {
+  return (
+    <img
+      className="meenmart-logo"
+      src="/meenmart-logo.webp"
+      alt="MeenMart — Fresh from Pulicat"
+      width="256"
+      height="256"
+      fetchPriority="low"
+    />
+  );
+}
+
 function Screen({ store }) {
+  if (store)
+    return (
+      <div className="phone" aria-hidden="true">
+        <img
+          className="app-screen"
+          src="/meenmart-app.webp"
+          alt=""
+          loading="lazy"
+          width="540"
+          height="960"
+        />
+      </div>
+    );
   return (
     <div className="phone" aria-hidden="true">
       <div className="notch" />
-      {store ? (
-        <>
-          <div className="row">
-            <MapPin size={13} /> Ponneri <ChevronDown size={11} />
-            <ShoppingBag size={14} />
-          </div>
-          <div className="search">
-            <Search size={12} /> Search fresh seafood
-          </div>
-          <div className="banner">
-            <b>
-              Fresh catch
-              <br />
-              of the day
-            </b>
-            <Fish size={52} />
-            <Waves size={64} />
-          </div>
-          <strong>Today’s catch</strong>
-          <div className="products">
-            <Fish />
-            <Fish />
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="row">
-            My Purse <ScanLine size={15} />
-          </div>
-          <div className="balance">
-            Total balance<b>₹24,580</b>
-            <svg viewBox="0 0 154 52">
-              <path
-                d="M0 44 Q10 40 17 40 T36 30 T55 30 T74 24 T91 20 T111 17 T128 14 T154 4"
-                stroke="currentColor"
-                strokeWidth="2"
-                fill="none"
-              />
-            </svg>
-          </div>
-          <div className="row">
-            Transactions <Plus size={14} />
-          </div>
-          <div className="row">
-            <ShoppingBag size={12} /> Shopping
-          </div>
-        </>
-      )}
+      <div className="row">
+        My Purse <ScanLine size={15} />
+      </div>
+      <div className="balance">
+        Total balance<b>₹24,580</b>
+        <svg viewBox="0 0 154 52">
+          <path
+            d="M0 44 Q10 40 17 40 T36 30 T55 30 T74 24 T91 20 T111 17 T128 14 T154 4"
+            stroke="currentColor"
+            strokeWidth="2"
+            fill="none"
+          />
+        </svg>
+      </div>
+      <div className="row">
+        Transactions <Plus size={14} />
+      </div>
+      <div className="row">
+        <ShoppingBag size={12} /> Shopping
+      </div>
     </div>
   );
 }
@@ -116,10 +101,16 @@ function Project({ data }) {
         onClick={() => dialog.current.showModal()}
         aria-label={`View ${data.name} project details`}
       >
-        <span className="app-icon">
-          <Icon size={29} />
-        </span>
-        <span className="project-name">{data.name}</span>
+        {data.id === 'meenmart' ? (
+          <Icon />
+        ) : (
+          <>
+            <span className="app-icon">
+              <Icon size={29} />
+            </span>
+            <span className="project-name">{data.name}</span>
+          </>
+        )}
         <span className="category">{data.category}</span>
         <span className="details-link">
           View project <ArrowUpRight size={17} />
@@ -137,10 +128,18 @@ function Project({ data }) {
           <button className="close" onClick={() => dialog.current.close()} aria-label="Close details">
             <X />
           </button>
-          <span className="app-icon">
-            <Icon size={29} />
-          </span>
-          <h3 id={data.id}>{data.name}</h3>
+          {data.id === 'meenmart' ? (
+            <h3 id={data.id}>
+              <Icon />
+            </h3>
+          ) : (
+            <>
+              <span className="app-icon">
+                <Icon size={29} />
+              </span>
+              <h3 id={data.id}>{data.name}</h3>
+            </>
+          )}
           <small>{data.services}</small>
           <p>{data.summary}</p>
           <ul>
