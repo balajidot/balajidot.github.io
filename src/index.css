@@ -197,7 +197,7 @@ h1 {
   font-family: Inter, sans-serif;
   font-weight: 870;
   font-size: 22.3cqw;
-  color: #101010;
+  color: #122037;
   line-height: 1;
   text-align: center;
   letter-spacing: -0.052em;
@@ -211,7 +211,6 @@ h1 {
   left: 50%;
   bottom: 0;
   translate: -50% 0;
-  filter: grayscale(1) contrast(1.08);
   mask-image:
     linear-gradient(to right, transparent, black 6%), linear-gradient(to top, transparent, black 13%);
   mask-composite: intersect;
@@ -244,15 +243,15 @@ h1 {
   gap: 6px;
 }
 .hero .primary {
-  background: #101010;
+  background: var(--accent);
   color: #fff;
-  border-color: #101010;
+  border-color: var(--accent);
   border-radius: 3px;
   box-shadow: none;
   gap: 34px;
 }
 .hero .primary:hover {
-  background: #333;
+  background: #1646ba;
 }
 .text-link {
   display: inline-flex;
